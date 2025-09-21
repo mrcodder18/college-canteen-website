@@ -1,0 +1,16 @@
+{% extends "layout.html" %}{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card p-4 shadow">
+      <h3 class="mb-3">Login</h3>
+      <form method="post">
+        <div class="mb-2"><label>Email</label><input class="form-control" name="email" type="email" required></div>
+        <div class="mb-2"><label>Password</label><input class="form-control" name="password" type="password" required></div>
+        <button class="btn btn-primary">Login</button>
+      </form>
+      <hr>
+      <div><a href="{{ url_for('register_customer') }}">Register as Customer</a></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

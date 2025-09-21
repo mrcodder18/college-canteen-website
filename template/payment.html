@@ -1,0 +1,18 @@
+{% extends "layout.html" %}{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card p-4 shadow">
+      <h3>Order: {{ item[1] }}</h3>
+      <p class="text-muted">{{ item[4] }}</p>
+      <p><strong>Price per item:</strong> ₹{{ item[2] }}</p>
+      <p>Your points: <span class="badge bg-success">{{ user_points }}</span></p>
+      <form method="post">
+        <div class="mb-2"><label>Quantity</label><input class="form-control" name="quantity" type="number" value="1" min="1"></div>
+        <div class="mb-2"><label>Redeem points (if you have enough)</label><br>
+          <input type="checkbox" name="use_points" value="yes"> Use points to redeem if sufficient</div>
+        <button class="btn btn-primary">Place Order</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

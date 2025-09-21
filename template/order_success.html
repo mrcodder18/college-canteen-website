@@ -1,0 +1,9 @@
+{% extends "layout.html" %}{% block content %}
+<div class="text-center">
+  <h2>Order Placed ✅</h2>
+  <p>Your order ID: <strong>{{ order_id }}</strong></p>
+  <p>Scan QR to track your order or open the link:</p>
+  <img src="{{ url_for('static', filename='qr/order_' ~ order_id ~ '.png') }}" style="max-width:220px;" class="img-fluid mb-3">
+  <div><a class="btn btn-outline-primary" href="{{ url_for('order_status', order_id=order_id) }}">Open Order Status</a></div>
+</div>
+{% endblock %}

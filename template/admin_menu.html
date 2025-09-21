@@ -1,0 +1,39 @@
+{% extends "layout.html" %}{% block content %}
+<h2>Manage Menu</h2>
+<div class="row">
+  <div class="col-md-5">
+    <div class="card p-3 mb-3">
+      <h5>Add Menu Item</h5>
+      <form method="post">
+        <div class="mb-2"><label>Name</label><input class="form-control" name="name" required></div>
+        <div class="mb-2"><label>Price</label><input class="form-control" name="price" type="number" required></div>
+        <div class="mb-2"><label>Image filename (static/images/)</label><input class="form-control" name="image" required></div>
+        <div class="mb-2"><label>Description</label><input class="form-control" name="desc"></div>
+        <button class="btn btn-primary">Add Item</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="row">
+      {% for item in menu %}
+      <div class="col-md-6 mb-3">
+        <div class="card">
+          <img src="{{ url_for('static', filename='images/' ~ item[3]) }}" class="card-img-top" style="height:140px; object-fit:cover;">
+          <div class="card-body">
+            <h5>{{ item[1] }}</h5>
+            <p class="text-muted small">{{ item[4] }}</p>
+            <div class="d-flex justify-content-between">
+              <strong class="text-danger">₹{{ item[2] }}</strong>
+              <div>
+                <a class="btn btn-sm btn-warning" href="{{ url_for('edit_menu', item_id=item[0]) }}">Edit</a>
+                <a class="btn btn-sm btn-danger" href="{{ url_for('delete_menu', item_id=item[0]) }}">Delete</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

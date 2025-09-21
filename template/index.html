@@ -1,0 +1,27 @@
+{% extends "layout.html" %}{% block content %}
+<div class="hero p-5 rounded mb-4 text-white">
+  <h1 class="display-5">Delicious food, served fast 🍔🍕</h1>
+  <p class="lead">Order from the menu below — great taste at student-friendly prices.</p>
+</div>
+<div class="row">
+  {% for item in menu %}
+  <div class="col-md-4 mb-4">
+    <div class="card h-100 shadow-sm">
+      <img src="{{ url_for('static', filename='images/' ~ item[3]) }}" class="card-img-top" style="height:200px; object-fit:cover;">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ item[1] }}</h5>
+        <p class="card-text text-muted small">{{ item[4] }}</p>
+        <div class="mt-auto d-flex justify-content-between align-items-center">
+          <strong class="text-danger">₹{{ item[2] }}</strong>
+          {% if session.get('role') == 'customer' %}
+            <a class="btn btn-sm btn-primary" href="{{ url_for('payment', menu_id=item[0]) }}">Order</a>
+          {% else %}
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('login') }}">Login to Order</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

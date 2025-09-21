@@ -1,0 +1,12 @@
+{% extends "layout.html" %}{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="mb-3">
+  <span class="me-3">Total Orders: <strong>{{ total_orders }}</strong></span>
+  <span class="me-3">Paid Orders: <strong>{{ total_paid }}</strong></span>
+  <span>Total Revenue: <strong>₹{{ total_revenue }}</strong></span>
+</div>
+<h4>Customers & Points</h4>
+<table class="table"><thead><tr><th>Email</th><th>Points</th></tr></thead><tbody>{% for c in customers %}<tr><td>{{ c[0] }}</td><td>{{ c[1] }}</td></tr>{% endfor %}</tbody></table>
+<h4 class="mt-4">Orders</h4>
+<table class="table table-sm"><thead><tr><th>ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Paid</th><th>Actions</th></tr></thead><tbody>{% for o in orders %}<tr><td>{{ o[0] }}</td><td>{{ o[1] }}</td><td>{{ o[2] }}</td><td>₹{{ o[3] }}</td><td>{{ o[4] }}</td><td>{{ 'Yes' if o[5]==1 else 'No' }}</td><td><form method="post" action="{{ url_for('update_status', order_id=o[0]) }}" class="d-inline"><select name="status" class="form-select form-select-sm d-inline w-auto"><option {% if o[4]=='Pending' %}selected{% endif %}>Pending</option><option {% if o[4]=='Baking' %}selected{% endif %}>Baking</option><option {% if o[4]=='Completed' %}selected{% endif %}>Completed</option></select><button class="btn btn-sm btn-primary ms-1">Update</button></form> <a class="btn btn-sm btn-success ms-1" href="{{ url_for('mark_paid', order_id=o[0]) }}">Mark Paid</a></td></tr>{% endfor %}</tbody></table>
+{% endblock %}
